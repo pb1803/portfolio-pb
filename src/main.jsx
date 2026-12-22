@@ -93,7 +93,16 @@ function App() {
   const scrollRef = useRef(null), searchRef=useRef(null);
   const open = (kind, value) => { setOpened({kind,value}); setSearchOpen(false); setTooltip(null); };
   const notify = text => { setToast(text); window.setTimeout(()=>setToast(''),2800); };
-  const onHotspot = spot => spot.kind==='easter' ? notify('Refueling code with tea... ☕') : open(spot.kind, spot.value);
+  const onHotspot = spot => {
+    if (spot.kind==='easter') return notify('Refueling code with tea... ☕');
+    if (spot.kind==='outbound') {
+      const url = spot.value==='github' ? `https://github.com/${profile.github}` : spot.value==='email' ? (profile.email && `mailto:${profile.email}`) : profile[spot.value];
+      if (!url) return open('panel','social');
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    open(spot.kind, spot.value);
+  };
   const searchItems = useMemo(()=>[...categories.map(c=>({label:c.title,detail:'Project category',kind:'category',value:c.id})),...Object.keys(labels).map(k=>({label:labels[k],detail:'Workspace section',kind:'panel',value:k}))],[]);
   const matches = searchItems.filter(x=>`${x.label} ${x.detail}`.toLowerCase().includes(query.toLowerCase())).slice(0,8);
   useEffect(()=>{const onKey = e => {if (e.key==='Escape'){setOpened(null);setSearchOpen(false);setTerminalExpanded(false)} if(e.key.toLowerCase()==='h' && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){setShowHotspots(v=>!v)} if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();setSearchOpen(true);searchRef.current?.focus();}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);

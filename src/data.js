@@ -36,6 +36,11 @@ export const hotspots = [
   { id:'ai', x:4.1, y:39.0, w:11.1, h:12.7, label:'Explore AI and machine learning', kind:'category', value:'ai' },
   { id:'systems', x:29.3, y:38.9, w:10.1, h:12.1, label:'Explore systems and DevOps', kind:'category', value:'systems' },
   { id:'social', x:7.0, y:54.4, w:8.6, h:14.4, label:'View social links', kind:'panel', value:'social' },
+  // Small controls above the monitor artwork are independently interactive.
+  { id:'social-github', x:8.45, y:59.5, w:1.3, h:2.8, label:'Open GitHub', kind:'outbound', value:'github' },
+  { id:'social-linkedin', x:9.9, y:59.5, w:1.35, h:2.8, label:'Open LinkedIn', kind:'outbound', value:'linkedIn' },
+  { id:'social-x', x:8.45, y:63.0, w:1.3, h:2.8, label:'Open X', kind:'outbound', value:'twitter' },
+  { id:'social-email', x:11.1, y:63.0, w:1.3, h:2.8, label:'Send email', kind:'outbound', value:'email' },
   { id:'about', x:46.4, y:26.0, w:10.5, h:27.0, label:'Read my biography', kind:'panel', value:'about' },
   { id:'github', x:56.7, y:26.0, w:10.1, h:16.8, label:'See live GitHub profile', kind:'panel', value:'github' },
   { id:'education', x:56.7, y:42.6, w:12.0, h:12.0, label:'View education and certifications', kind:'panel', value:'education' },
